@@ -63,11 +63,15 @@ Destination and pricing information is static/dummy data as permitted by the ass
 ```text
 app/
 ├── about/
+│   └── page.tsx
 ├── contact/
+│   └── page.tsx
 ├── api/
 │   └── enquiry/
+│       └── route.ts
 ├── layout.tsx
-└── page.tsx
+├── page.tsx
+└── globals.css
 
 components/
 ├── Navbar.tsx
@@ -86,29 +90,37 @@ models/
 └── Enquiry.ts
 ```
 
-Local Setup
+## Local Setup
 
 Clone the repository:
 
-git clone YOUR_GITHUB_REPOSITORY_URL
+```bash
+git clone https://github.com/pranav-ukey/travel-unbounded.git
 cd travel-unbounded
+```
 
 Install dependencies:
 
+```bash
 npm install
+```
 
 Create a .env.local file in the project root:
 
+```env
 MONGODB_URI=your_mongodb_connection_string
+```
 
 Start the development server:
 
+```bash
 npm run dev
+```
 
 Open the application at:
 
 http://localhost:3000
-Environment Variables
+## Environment Variables
 
 The application requires the following environment variable:
 
@@ -116,81 +128,85 @@ MONGODB_URI=
 
 The actual MongoDB connection string is stored in .env.local and is not committed to GitHub.
 
-API
+## API
 POST /api/enquiry
 
 Accepts and validates travel enquiry data and stores the enquiry in MongoDB.
 
 The API performs server-side validation for:
 
-Full name
-Contact number
-Email
-Future travel date
-Number of people
-Hotel category
-Number of children
+- Full name
+- Contact number
+- Email
+- Future travel date
+- Number of people
+- Hotel category
+- Number of children
 
 Successful response:
 
+```json
 {
   "success": true,
   "message": "Enquiry submitted successfully."
 }
+```
 
 Invalid requests return HTTP 400.
 
 Server or database errors return HTTP 500.
 
-Database
+## Database
 
 MongoDB Atlas is used to persist travel enquiries.
 
 Each enquiry stores:
 
-Full name
-Country code
-Contact number
-Email
-Date of travel
-Number of people
-Hotel category
-Number of children
-Created timestamp
-Deployment
+- Full name
+- Country code
+- Contact number
+- Email
+- Date of travel
+- Number of people
+- Hotel category
+- Number of children
+- Created timestamp
+## Deployment
 
 The application is deployed using Vercel.
 
 The production environment requires:
 
+```env
 MONGODB_URI=your_mongodb_connection_string
-Assumptions and Features Skipped
+```
+## Assumptions and Features Skipped
 
 The following features were intentionally not implemented because they are outside the Phase 1 requirements:
 
-Authentication
-Admin dashboard
-Payment gateway
-Real-time hotel inventory
-Real pricing system
-AI chatbot
-AI itinerary generation
-Destination CMS
+- Authentication
+- Admin dashboard
+- Payment gateway
+- Real-time hotel inventory
+- Real pricing system
+- AI chatbot
+- AI itinerary generation
+- Destination CMS
 
 Destination and pricing information uses static/dummy data as permitted by the assignment.
 
-Live Demo
+## Live Demo
 
-YOUR_VERCEL_URL
+https://travel-unbounded-ecru.vercel.app/
 
-GitHub
+## GitHub
 
-YOUR_GITHUB_REPOSITORY_URL
+https://github.com/pranav-ukey/travel-unbounded
 
-Notes
+## Notes
 
 The application focuses on the core Phase 1 workflow:
-
+```text
 Travel Website
       ↓
 Enquiry Form
@@ -206,5 +222,6 @@ MongoDB
 Success/Error Response
       ↓
 Confirmation UI
+```
 
 The application has been designed with responsive layouts for mobile, tablet and desktop screens.
